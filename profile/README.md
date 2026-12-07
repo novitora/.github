@@ -41,9 +41,16 @@ The response names the converted file and gives a link to download it, valid for
 | [API reference](https://novitora.com/docs/api/reference) | Every endpoint, from the API's own [OpenAPI document](https://api.novitora.com/v1/openapi.json) |
 | [Changelog](https://novitora.com/docs/api/changelog) | What changed in the API, newest first, with breaking changes marked |
 
-## SDKs and integrations
+## Official SDKs, CLI and GitHub Action
 
-No official SDK yet: the API is plain HTTP, so any language can call it, and the quick start has samples in cURL, Node.js and Python. A GitHub Action, Zapier, Make, n8n and more are on the way; [novitora.com/integrations](https://novitora.com/integrations) shows where each one stands.
+| Tool | Install / use | Package |
+|---|---|---|
+| Node.js / TypeScript SDK | `npm install @novitora/sdk` | [`@novitora/sdk`](https://www.npmjs.com/package/@novitora/sdk) |
+| Python SDK | `pip install novitora` | [`novitora`](https://pypi.org/project/novitora/) |
+| CLI | `npx novitora convert sample.png --to webp` | [`novitora`](https://www.npmjs.com/package/novitora) |
+| GitHub Action | `uses: novitora/novitora-convert-action@v1` | [Novitora on GitHub](https://github.com/novitora) |
+
+The API is also plain HTTP, so any language can call it directly, and the [quick start](https://novitora.com/docs/api/quick-start) has samples in cURL, Node.js and Python. More integrations (Zapier, Make, n8n and others) are tracked on [novitora.com/integrations](https://novitora.com/integrations).
 
 ## Your files
 
