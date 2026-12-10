@@ -27,6 +27,20 @@ curl -X POST "https://api.novitora.com/v1/convert/png/jpg" \
 
 The response names the converted file and gives a link to download it, valid for one hour. The [quick start](https://novitora.com/docs/api/quick-start) walks through it in cURL, Node.js and Python.
 
+## Official SDKs
+
+| Language | Install | Repository | Package |
+|---|---|---|---|
+| Node.js / TypeScript | `npm install @novitora/sdk` | [novitora/novitora-node](https://github.com/novitora/novitora-node) | [`@novitora/sdk` on npm](https://www.npmjs.com/package/@novitora/sdk) |
+| Python | `pip install novitora` | [novitora/novitora-python](https://github.com/novitora/novitora-python) | [`novitora` on PyPI](https://pypi.org/project/novitora/) |
+
+## Tools
+
+| Tool | Use | Repository | Registry / Marketplace |
+|---|---|---|---|
+| CLI | `npx novitora convert sample.png --to webp` | [novitora/novitora-cli](https://github.com/novitora/novitora-cli) | [`novitora` on npm](https://www.npmjs.com/package/novitora) |
+| GitHub Action | `uses: novitora/novitora-convert-action@v1` | [novitora/novitora-convert-action](https://github.com/novitora/novitora-convert-action) | [Novitora Convert on GitHub Marketplace](https://github.com/marketplace/actions/novitora-convert) |
+
 ## Docs
 
 | Page | What it covers |
@@ -41,16 +55,9 @@ The response names the converted file and gives a link to download it, valid for
 | [API reference](https://novitora.com/docs/api/reference) | Every endpoint, from the API's own [OpenAPI document](https://api.novitora.com/v1/openapi.json) |
 | [Changelog](https://novitora.com/docs/api/changelog) | What changed in the API, newest first, with breaking changes marked |
 
-## Official SDKs, CLI and GitHub Action
+## Integrations
 
-| Tool | Install / use | Package |
-|---|---|---|
-| Node.js / TypeScript SDK | `npm install @novitora/sdk` | [`@novitora/sdk`](https://www.npmjs.com/package/@novitora/sdk) |
-| Python SDK | `pip install novitora` | [`novitora`](https://pypi.org/project/novitora/) |
-| CLI | `npx novitora convert sample.png --to webp` | [`novitora`](https://www.npmjs.com/package/novitora) |
-| GitHub Action | `uses: novitora/novitora-convert-action@v1` | [Novitora on GitHub](https://github.com/novitora) |
-
-The API is also plain HTTP, so any language can call it directly, and the [quick start](https://novitora.com/docs/api/quick-start) has samples in cURL, Node.js and Python. More integrations (Zapier, Make, n8n and others) are tracked on [novitora.com/integrations](https://novitora.com/integrations).
+The API is plain HTTP, so any language can call it directly, and the [quick start](https://novitora.com/docs/api/quick-start) has samples in cURL, Node.js and Python. [GitHub Actions](https://novitora.com/integrations/github), the [REST API](https://novitora.com/integrations/rest-api) and [webhooks](https://novitora.com/docs/api/webhooks) are live; other integrations (Zapier, Make, n8n and more) are tracked on [novitora.com/integrations](https://novitora.com/integrations).
 
 ## Your files
 
