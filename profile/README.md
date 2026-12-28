@@ -4,14 +4,14 @@
   </a>
 </p>
 
-Novitora is a REST API for converting files: send a file and the format you want, and get a download link back. It runs on the same conversion engine as the converters on [novitora.com](https://novitora.com), and it is in beta.
+Novitora is a REST API for files: send one, say what it should become, and get a link to the new file. It runs on the same conversion engine as the converters on [novitora.com](https://novitora.com).
 
 - **Converts** documents, spreadsheets, presentations, images, vector drawings, audio, video, e-books, 3D models, CAD drawings, fonts and archives.
-- **Works on files:** compresses PDFs and images, merges and splits PDFs, makes scans searchable and combines images into one PDF.
+- **Works on files:** compresses PDFs, images and videos, merges and splits PDFs, makes scans searchable, removes backgrounds, cleans up recordings and saves web pages. [All tools](https://novitora.com/docs/api/tools)
 
-**Free to start with an account and an email you verify, no card.** [Get your API key](https://novitora.com/sign-up?redirect_url=%2Faccount%2Fapi-keys&utm_source=github&utm_medium=referral&utm_campaign=org-profile&utm_content=sign-up)
+**Free to start with an account and an email you verify, no card.** A test key costs nothing and runs on our sample files. For your own files, a new account has 250 free credits. [Get your API key](https://novitora.com/sign-up?redirect_url=%2Faccount%2Fapi-keys&utm_source=github&utm_medium=referral&utm_campaign=org-profile&utm_content=sign-up)
 
-[Limits](https://novitora.com/docs/api/limits) shows what a free account can run each month, and [pricing](https://novitora.com/pricing) has the paid plans.
+[Credits](https://novitora.com/docs/api/credits) says what a job costs. A job that fails costs nothing.
 
 ## Your first request
 
@@ -20,12 +20,13 @@ Paste your key in place of the placeholder:
 ```bash
 export NOVITORA_API_KEY="paste-your-key-here"
 
-curl -X POST "https://api.novitora.com/v1/convert/png/jpg" \
-  -H "x-api-key: $NOVITORA_API_KEY" \
-  -F "file=@photo.png"
+curl "https://api.novitora.com/v1/tools/convert?wait=25" \
+  -H "Authorization: Bearer $NOVITORA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "file": "https://novitora.com/samples/invoice.docx", "to": "pdf" }'
 ```
 
-The response names the converted file and gives a link to download it, valid for one hour. The [quick start](https://novitora.com/docs/api/quick-start) walks through it in cURL, Node.js and Python.
+The answer describes the job. Its `download_url` is the link to the PDF, needs no key and works for 24 hours. The [docs](https://novitora.com/docs/api) do the same in Node.js and Python, and [with a file of your own](https://novitora.com/docs/api/files).
 
 ## Official SDKs
 
@@ -36,29 +37,28 @@ The response names the converted file and gives a link to download it, valid for
 
 ## Tools
 
-| Tool | Use | Repository | Registry / Marketplace |
-|---|---|---|---|
-| CLI | `npx novitora convert sample.png --to webp` | [novitora/novitora-cli](https://github.com/novitora/novitora-cli) | [`novitora` on npm](https://www.npmjs.com/package/novitora) |
-| GitHub Action | `uses: novitora/novitora-convert-action@v1` | [novitora/novitora-convert-action](https://github.com/novitora/novitora-convert-action) | [Novitora Convert on GitHub Marketplace](https://github.com/marketplace/actions/novitora-convert) |
+A command-line tool ([novitora/novitora-cli](https://github.com/novitora/novitora-cli)) and a GitHub Action ([novitora/novitora-convert-action](https://github.com/novitora/novitora-convert-action)) are being released for this version of the API. Until then, use curl, Node.js or Python.
 
 ## Docs
 
 | Page | What it covers |
 |---|---|
-| [Quick start](https://novitora.com/docs/api/quick-start) | Make a key and convert your first file |
-| [Authentication](https://novitora.com/docs/api/authentication) | API keys and signed URLs |
-| [Formats](https://novitora.com/docs/api/formats) | Every conversion the API runs, with the options each one takes |
-| [Operations](https://novitora.com/docs/api/operations) | Compress, merge, split and OCR PDFs, compress images, combine images into one PDF |
-| [Jobs](https://novitora.com/docs/api/jobs) | Waiting for a result, checking a longer job, deleting files |
-| [Limits](https://novitora.com/docs/api/limits) | File size, requests a minute, jobs at once and calls a month |
-| [Errors](https://novitora.com/docs/api/errors) | Status codes, common messages and why a conversion fails |
-| [API reference](https://novitora.com/docs/api/reference) | Every endpoint, from the API's own [OpenAPI document](https://api.novitora.com/v1/openapi.json) |
-| [Changelog](https://novitora.com/docs/api/changelog) | What changed in the API, newest first, with breaking changes marked |
+| [Start](https://novitora.com/docs/api) | Make a test key and turn your first file into a PDF |
+| [All tools](https://novitora.com/docs/api/tools) | What each tool does, which files it takes and what it costs |
+| [Formats](https://novitora.com/docs/api/formats) | Every conversion, with the options each one takes |
+| [Keys and rights](https://novitora.com/docs/api/authentication) | Make, limit and change keys |
+| [Wait, ask or be called](https://novitora.com/docs/api/wait) | Three ways to get a result |
+| [Webhooks](https://novitora.com/docs/api/webhooks) | We call a URL of yours when a job ends |
+| [Limits](https://novitora.com/docs/api/limits) | File sizes, requests a minute and jobs at once |
+| [When a job fails](https://novitora.com/docs/api/errors) | Every error code, and what to do about it |
+| [API reference](https://novitora.com/docs/api/reference) | Every call, from the API's own [OpenAPI document](https://api.novitora.com/v1/openapi.json) |
+| [What never changes](https://novitora.com/docs/api/stability) | What you build goes on working: at least 12 months' notice before any part of it stops |
+| [What changed](https://novitora.com/docs/api/changelog) | Every change to the API, newest first |
 
 ## Integrations
 
-The API is plain HTTP, so any language can call it directly, and the [quick start](https://novitora.com/docs/api/quick-start) has samples in cURL, Node.js and Python. [GitHub Actions](https://novitora.com/integrations/github), the [REST API](https://novitora.com/integrations/rest-api) and [webhooks](https://novitora.com/docs/api/webhooks) are live; other integrations (Zapier, Make, n8n and more) are tracked on [novitora.com/integrations](https://novitora.com/integrations).
+AI assistants use the same tools through our [MCP server](https://novitora.com/docs/mcp). Zapier, Make, n8n and more are tracked on [novitora.com/integrations](https://novitora.com/integrations). The API is plain HTTP, so any language can call it directly.
 
 ## Your files
 
-Files you send to the API, and their results, are deleted within 24 hours of the upload, or as soon as you ask ([jobs](https://novitora.com/docs/api/jobs#how-long-files-are-kept)). Encryption, GDPR and subprocessors: [Novitora security](https://novitora.com/security). Service health: [status.novitora.com](https://status.novitora.com). Questions: [hello@novitora.com](mailto:hello@novitora.com).
+Your files are gone when you say so. Most are gone after 24 hours, and none is kept longer than 7 days: [how long files stay](https://novitora.com/docs/api/retention). Encryption, GDPR and subprocessors: [Novitora security](https://novitora.com/security). Service health: [status.novitora.com](https://status.novitora.com). Questions: [support@novitora.com](mailto:support@novitora.com).
