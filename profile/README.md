@@ -52,7 +52,7 @@ A command-line tool ([novitora/novitora-cli](https://github.com/novitora/novitor
 | [Limits](https://novitora.com/docs/api/limits) | File sizes, requests a minute and jobs at once |
 | [When a job fails](https://novitora.com/docs/api/errors) | Every error code, and what to do about it |
 | [API reference](https://novitora.com/docs/api/reference) | Every call, from the API's own [OpenAPI document](https://api.novitora.com/v1/openapi.json) |
-| [What never changes](https://novitora.com/docs/api/stability) | What you build goes on working: at least 12 months' notice before any part of it stops |
+| [How the API changes](https://novitora.com/docs/api/stability) | We try not to break what you build, and tell you at least 12 months before any part of it stops |
 | [What changed](https://novitora.com/docs/api/changelog) | Every change to the API, newest first |
 
 ## Integrations
