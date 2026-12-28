@@ -37,7 +37,12 @@ The answer describes the job. Its `download_url` is the link to the PDF, needs n
 
 ## Tools
 
-A command-line tool ([novitora/novitora-cli](https://github.com/novitora/novitora-cli)) and a GitHub Action ([novitora/novitora-convert-action](https://github.com/novitora/novitora-convert-action)) are being released for this version of the API. Until then, use curl, Node.js or Python.
+Both run every tool, on one file or a whole folder.
+
+| Tool | Use | Repository | Package |
+|---|---|---|---|
+| Command line | `npx novitora convert https://novitora.com/samples/invoice.docx --to pdf` | [novitora/novitora-cli](https://github.com/novitora/novitora-cli) | [`novitora` on npm](https://www.npmjs.com/package/novitora) |
+| GitHub Action | `uses: novitora/novitora-convert-action@v1` | [novitora/novitora-convert-action](https://github.com/novitora/novitora-convert-action) | [Novitora Convert on GitHub Marketplace](https://github.com/marketplace/actions/novitora-convert) |
 
 ## Docs
 
