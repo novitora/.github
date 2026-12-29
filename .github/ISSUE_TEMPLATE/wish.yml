@@ -1,0 +1,15 @@
+name: Something is missing
+description: Something you would like to do and cannot
+labels: [enhancement]
+body:
+  - type: textarea
+    id: job
+    attributes:
+      label: What do you want to get done?
+      description: The task, not only the option. For example, "every invoice that arrives by email becomes a PDF in our archive".
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you do it today?

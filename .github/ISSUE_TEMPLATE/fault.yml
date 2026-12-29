@@ -1,0 +1,39 @@
+name: Something does not work
+description: A library, the command line or the GitHub Action fails, or gives a wrong result
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Everything here is public. Leave out your API key, private links and files you would not show to anybody.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what did you expect?
+      description: The exact words of the error help most.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it ourselves?
+      description: The command or a few lines of code, the format of the file and the options. Does it also happen with a file from novitora/sample-files?
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: What `novitora doctor` says
+      description: Run `npx novitora@latest doctor` where it fails, also when you use a library. It looks at the key, the network and the clock, and shows no whole key, no link and no file name. In a workflow or without Node.js, leave this empty.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Package and version
+      placeholder: "@novitora/sdk 1.7.0 on Node.js 24, or novitora 1.7.0 on Python 3.14"
+    validations:
+      required: true
+  - type: input
+    id: job
+    attributes:
+      label: Job id or request id
+      description: It begins with job_ or req_. It tells nobody but us anything about your file.
