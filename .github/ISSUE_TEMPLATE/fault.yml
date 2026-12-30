@@ -20,6 +20,12 @@ body:
     validations:
       required: true
   - type: textarea
+    id: report
+    attributes:
+      label: The report of the error, when you use a library
+      description: "`JSON.stringify(errorReport(error))` in Node.js (1.10 or later), `json.dumps(error_report(error))` in Python (1.11 or later). It has the version, the request, its id and how many tries there were, and no key, no link and no file name."
+      render: json
+  - type: textarea
     id: doctor
     attributes:
       label: What `novitora doctor` says
